@@ -1,0 +1,37 @@
+[
+ {
+  "name": "Amul Taaza Toned Milk 500 ml",
+  "price": 34,
+  "mrp": 35,
+  "available": true,
+  "delivery_minutes": 10
+ },
+ {
+  "name": "Tata Salt 1 kg",
+  "price": 28,
+  "mrp": 30,
+  "available": true,
+  "delivery_minutes": 10
+ },
+ {
+  "name": "Aashirvaad Atta 5 kg",
+  "price": 265,
+  "mrp": 300,
+  "available": true,
+  "delivery_minutes": 10
+ },
+ {
+  "name": "Fortune Oil 1 L",
+  "price": 145,
+  "mrp": 175,
+  "available": true,
+  "delivery_minutes": 10
+ },
+ {
+  "name": "Maggi Noodles 70 g",
+  "price": 14,
+  "mrp": 15,
+  "available": true,
+  "delivery_minutes": 10
+ }
+]

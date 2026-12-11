@@ -1,0 +1,37 @@
+[
+ {
+  "name": "Amul Milk 500 ml",
+  "price": 33,
+  "mrp": 35,
+  "available": true,
+  "delivery_minutes": 25
+ },
+ {
+  "name": "Tata Salt 1000 g",
+  "price": 27,
+  "mrp": 30,
+  "available": true,
+  "delivery_minutes": 25
+ },
+ {
+  "name": "Aashirvaad Atta 5kg",
+  "price": 272,
+  "mrp": 300,
+  "available": true,
+  "delivery_minutes": 25
+ },
+ {
+  "name": "Fortune Oil 1L",
+  "price": 142,
+  "mrp": 175,
+  "available": false,
+  "delivery_minutes": 25
+ },
+ {
+  "name": "Maggi 70g",
+  "price": 14,
+  "mrp": 15,
+  "available": true,
+  "delivery_minutes": 25
+ }
+]
