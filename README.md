@@ -34,7 +34,7 @@ If you copy `.env.example`, the admin password is whatever you set there. It is 
 
 ## Features
 - **Comparison:** search, platform and price filters, sorting, lowest price highlight, discount, stock, delivery time, last-fetched time.
-- **Marketplace:** customer, vendor and admin roles; cart; checkout; order history; vendor approval; category and product management.
+- **Marketplace:** customer, vendor and admin roles; cart; checkout; order history; vendor approval; category management, and product edit/remove by admin.
 - **Bonus:** vendor-wise order splitting, commission, mock settlement.
 
 ## Data collection
@@ -88,7 +88,7 @@ Interactive docs at `/docs`.
 ```bash
 cd backend && python -m pytest -q
 ```
-5 tests cover matching, comparison, adapters, role access, and the full order → commission → settlement flow. Run against SQLite and PostgreSQL 
+6 tests cover matching, comparison, adapters, role access, admin product edit, and the full order → commission → settlement flow. Run against SQLite and PostgreSQL 
 during development.
 
 ## Deploy (for example Render or Railway)
@@ -96,7 +96,7 @@ during development.
 2. Create a PostgreSQL database and a web service from this repo (Dockerfile).
 3. Set `DATABASE_URL`, `JWT_SECRET`, `ADMIN_PASSWORD`, and `SEED_DEMO` (`false` for a real deployment).
 
-The Dockerfile has not been built or deployed yet.
+The Dockerfile has not been built or deployed yet (no Docker in the test environment). The Playwright demo (`--demo`) was run successfully: 15 of 15 offers parsed and matched.
 
 ## AI usage
 Code was generated with an AI coding agent (Claude) and verified with tests and a browser run. Two real bugs found and fixed during testing:

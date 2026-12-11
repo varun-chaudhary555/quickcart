@@ -133,3 +133,15 @@ def test_marketplace_flow(api):
     assert due["commission_paise"] == 2400 and due["payout_paise"] == 21600
     assert api.post(f"/api/admin/settlements/{due['id']}", headers=admin).status_code == 200
     assert api.post(f"/api/admin/settlements/{due['id']}", headers=admin).status_code == 409
+
+
+def test_admin_edits_product(api):
+    admin = login(api, "admin@quickcart.dev", os.environ.get("ADMIN_PASSWORD", "admin12345"))
+    vendor = login(api, "vendor1@quickcart.dev", "vendor123")
+    product = api.get("/api/admin/products", headers=admin).json()[0]
+    body = {"name": "Edited Rice 1kg", "category_id": product["category_id"], "price": 99.5,
+            "quantity": 7, "description": "", "image_url": ""}
+    assert api.put(f"/api/admin/products/{product['id']}", json=body, headers=vendor).status_code == 403
+    res = api.put(f"/api/admin/products/{product['id']}", json=body, headers=admin)
+    assert res.status_code == 200 and res.json()["price_paise"] == 9950 and res.json()["quantity"] == 7
+    assert api.put("/api/admin/products/99999", json=body, headers=admin).status_code == 404

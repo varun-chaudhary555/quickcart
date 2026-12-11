@@ -7,8 +7,9 @@ from sqlalchemy.orm import Session
 from ..auth import require_role
 from ..db import get_db
 from ..models import Category, Commission, Order, Product, Vendor, VendorOrder, now
-from ..schemas import CategoryIn, VendorDecisionIn
+from ..schemas import CategoryIn, ProductIn, VendorDecisionIn
 from .shop import order_out, product_out
+from .vendor import apply
 
 router = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Depends(require_role("admin"))])
 
@@ -34,6 +35,18 @@ def decide(vendor_id: int, body: VendorDecisionIn, db: Session = Depends(get_db)
 def products(db: Session = Depends(get_db)):
     stmt = select(Product).where(Product.vendor_id.is_not(None), Product.is_active).order_by(Product.id)
     return [product_out(p) for p in db.scalars(stmt)]
+
+
+@router.put("/products/{product_id}")
+def edit_product(product_id: int, body: ProductIn, db: Session = Depends(get_db)):
+    """Admin can fix any marketplace product (name, category, price, stock)."""
+    product = db.get(Product, product_id)
+    if product is None or product.vendor_id is None or not product.is_active:
+        raise HTTPException(404, "Product not found")
+    apply(db, product, body)
+    db.commit()
+    db.refresh(product)
+    return product_out(product)
 
 
 @router.delete("/products/{product_id}", status_code=204)

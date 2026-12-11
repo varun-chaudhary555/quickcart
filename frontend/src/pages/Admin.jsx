@@ -27,6 +27,19 @@ function Section({ tab }) {
     api(url, { method, body })
       .then(() => setMessage(""), (e) => setMessage(e.message))
       .finally(reload);
+  // quick edit with prompts; the backend validates everything again
+  function editProduct(p) {
+    const name = prompt("Name", p.name);
+    if (name === null) return;
+    const price = prompt("Price in ₹", p.price_paise / 100);
+    if (price === null) return;
+    const quantity = prompt("Stock", p.quantity);
+    if (quantity === null) return;
+    run(`/api/admin/products/${p.id}`, "PUT", {
+      name, price: Number(price), quantity: Number(quantity), category_id: p.category_id,
+      description: p.description || "", image_url: p.image_url || "",
+    });
+  }
   const refresh = () =>
     api("/api/compare/refresh", { method: "POST" }).then(
       (r) => setMessage("Prices refreshed: " + Object.entries(r).map(([k, v]) => `${k} ${v.error || v.updated}`).join(", ")),
@@ -58,7 +71,10 @@ function Section({ tab }) {
           {data?.map((p) => (
             <tr key={p.id}>
               <td>{p.name}</td><td>{p.vendor}</td><td>{p.category}</td><td>{rupees(p.price_paise)}</td><td>{p.quantity}</td>
-              <td><button className="ghost" onClick={() => confirm(`Remove ${p.name}?`) && run(`/api/admin/products/${p.id}`, "DELETE")}>Remove</button></td>
+              <td>
+                <button className="ghost" onClick={() => editProduct(p)}>Edit</button>{" "}
+                <button className="ghost" onClick={() => confirm(`Remove ${p.name}?`) && run(`/api/admin/products/${p.id}`, "DELETE")}>Remove</button>
+              </td>
             </tr>
           ))}
         </Table>
